@@ -746,3 +746,182 @@ For cybersecurity professionals, IAM misconfiguration is one of the most common 
 **Audit logging** — All IAM policy changes and access events should be logged via Cloud Audit Logs and reviewed regularly for anomalies.
 
 
+# Computing, Server Computing, and Serverless Computing
+
+---
+
+## What is Computing?
+
+Computing is the act of using hardware resources to run applications and process information.
+
+The four fundamental resources that make computing possible are:
+
+| Resource | What It Does |
+|---|---|
+| CPU (Processing Power) | Executes instructions and runs logic |
+| Memory (RAM) | Holds data temporarily while work is being done |
+| Storage | Persists data for the long term |
+| Networking | Connects the system to other systems and the internet |
+
+Every application — whether it is a simple website, a machine learning model, or a large e-commerce platform — relies on some combination of these four resources to function.
+
+**In cloud computing**, you do not purchase or maintain physical servers. Instead, you rent these resources from a cloud provider on demand, paying for what you use rather than owning hardware that sits idle.
+
+---
+
+## The Two Models of Cloud Computing
+
+Once you understand what computing resources are, the next question is: who is responsible for managing them?
+
+That is what separates the two primary models.
+
+| Responsibility | Server Computing (IaaS) | Serverless Computing (FaaS / PaaS) |
+|---|---|---|
+| Physical hardware | Cloud provider | Cloud provider |
+| Operating system | You | Cloud provider |
+| Runtime and dependencies | You | Cloud provider |
+| Scaling | You | Cloud provider |
+| Application code | You | You |
+| Cost model | Pay for provisioned capacity | Pay per request or execution |
+
+---
+
+## 1. Server Computing — Infrastructure as a Service (IaaS)
+
+Server computing is the traditional model of using the cloud. It is also referred to as Infrastructure as a Service, or IaaS.
+
+In this model, the cloud provider gives you virtual machines — essentially computers running in a data center that you access remotely. Everything above the hardware layer is your responsibility:
+
+- Installing and maintaining the operating system
+- Applying software patches and security updates
+- Configuring scaling rules to handle traffic changes
+- Deploying and managing your applications
+
+You have full control over the environment, which means you can configure it to behave exactly like a physical server. This also means you carry the operational burden of maintaining that environment.
+
+**When to use IaaS:**
+
+- You are migrating existing on-premise systems to the cloud and need the environment to match your current setup
+- Your application depends on a specific operating system configuration or legacy software
+- Your team has the expertise and needs fine-grained control over the infrastructure
+- You are running workloads that require persistent, long-running processes
+
+**Real-world example:**
+
+A fintech company running its payment processing system on physical servers wants to move to the cloud. Because their system depends on a specific OS version and a tightly controlled network configuration, they use virtual machines (such as GCP Compute Engine) to replicate their existing setup in the cloud exactly. They gain the benefits of cloud reliability and scale without having to rewrite their applications.
+
+---
+
+## 2. Serverless Computing — Platform as a Service (PaaS) and Function as a Service (FaaS)
+
+Serverless computing is the modern approach to cloud infrastructure. Despite the name, servers still exist — you simply do not see or manage them. The cloud provider handles all infrastructure concerns automatically.
+
+In this model:
+
+- You write and deploy code, and nothing else
+- The cloud provider manages the operating system, runtime, patching, and scaling
+- Your application scales up automatically when demand increases and scales down when demand drops
+- You pay based on actual usage — the number of requests processed or the time your code spends executing — rather than for capacity that sits reserved
+
+**When to use Serverless:**
+
+- Your workload is event-driven or intermittent rather than constant
+- You want to minimize operational overhead and focus entirely on application logic
+- You need automatic scaling without manual configuration
+- Cost efficiency at variable traffic volumes is a priority
+
+---
+
+## 3. Serverless Services in Google Cloud
+
+Google Cloud offers three primary serverless compute options, each suited to a different use case.
+
+### App Engine — Platform as a Service
+
+App Engine is a fully managed platform where you deploy your application code and Google handles the rest: the runtime environment, scaling, load balancing, and infrastructure maintenance.
+
+- Best suited for: Web applications and APIs with standard runtimes
+- You manage: Your code and application configuration
+- Google manages: Everything else
+
+### Cloud Functions — Function as a Service
+
+Cloud Functions allows you to deploy individual, small units of code that execute in response to specific events. There is no server to configure and no always-on process. The function runs when triggered, then stops.
+
+- Best suited for: Event-driven tasks such as responding to a file upload, a database change, or an HTTP request
+- You manage: The function code
+- Google manages: Execution environment, scaling, and infrastructure
+
+### Cloud Run — Serverless Containers
+
+Cloud Run combines the flexibility of containers with the operational simplicity of serverless. You package your application in a Docker container and deploy it to Cloud Run. It scales up automatically when traffic arrives and scales down to zero when there is no traffic, so you pay nothing when the service is idle.
+
+- Best suited for: Containerized applications that need portability and automatic scaling
+- You manage: The container image and application code
+- Google manages: The runtime, scaling, and infrastructure
+
+---
+
+## 4. Side-by-Side Comparison
+
+| Feature | App Engine | Cloud Functions | Cloud Run |
+|---|---|---|---|
+| Model | PaaS | FaaS | Serverless Containers |
+| Unit of deployment | Application | Individual function | Docker container |
+| Trigger | HTTP / scheduled | Event-driven or HTTP | HTTP / events |
+| Scales to zero | Flexible tier: No / Standard tier: Yes | Yes | Yes |
+| Best for | Web apps and APIs | Small event-driven tasks | Containerized services |
+
+---
+
+## 5. Real-World Scenario — E-Commerce Platform
+
+An e-commerce company uses both models across different parts of its system:
+
+**Image processing pipeline — Cloud Functions**
+When a seller uploads a new product photo, a Cloud Function triggers automatically, resizes the image to multiple dimensions, and stores the output. The function runs only when an upload happens. There is no idle server waiting between uploads.
+
+**Recommendation engine — Cloud Run**
+The product recommendation engine is packaged as a Docker container and deployed on Cloud Run. During peak shopping hours it scales up to handle thousands of concurrent requests. At 3am when traffic is low, it scales down to zero and costs nothing.
+
+**Seller dashboard — App Engine**
+The internal dashboard that sellers use to manage their inventory is deployed on App Engine. Google handles the runtime, patches, and scaling so the engineering team focuses entirely on building features.
+
+Each service uses the right compute model for its specific requirements rather than defaulting to a single approach.
+
+---
+
+## 6. Summary
+
+| Concept | Definition |
+|---|---|
+| Computing | Using CPU, memory, storage, and networking to run applications |
+| Server Computing (IaaS) | You manage everything except physical hardware; full control, full responsibility |
+| Serverless Computing (PaaS / FaaS) | You manage only your code; the cloud provider manages everything else |
+
+The decision between server computing and serverless computing comes down to control versus convenience. IaaS gives you maximum flexibility at the cost of operational overhead. Serverless minimizes that overhead at the cost of some configurability.
+
+For most new applications, serverless is the faster and more cost-efficient starting point. IaaS remains the right choice when you need deep control over your environment or are lifting and shifting existing infrastructure.
+
+---
+
+## 7. Security Considerations
+
+The compute model you choose affects your security responsibilities directly.
+
+**IaaS (Server Computing):**
+- You are responsible for OS hardening, patch management, and endpoint security
+- You must configure firewalls, network policies, and access controls at the VM level
+- Unpatched operating systems and misconfigured network rules are your risk to manage
+
+**Serverless:**
+- The cloud provider handles OS and runtime security, which reduces your attack surface at the infrastructure layer
+- Your security focus shifts to application-level concerns: secure code, proper IAM roles for service accounts, and input validation
+- Serverless functions with overly permissive IAM roles are a common vulnerability — each function should follow least privilege
+
+In both models, IAM policy, network controls, and audit logging remain your responsibility.
+
+---
+
+
+
