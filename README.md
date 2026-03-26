@@ -903,6 +903,9 @@ The decision between server computing and serverless computing comes down to con
 
 For most new applications, serverless is the faster and more cost-efficient starting point. IaaS remains the right choice when you need deep control over your environment or are lifting and shifting existing infrastructure.
 
+<img width="1710" height="970" alt="Screenshot 2026-03-26 at 6 06 10 PM" src="https://github.com/user-attachments/assets/54b34f44-e7e4-48ef-ad84-f855021251ca" />
+
+
 ---
 
 ## 7. Security Considerations
@@ -922,6 +925,9 @@ The compute model you choose affects your security responsibilities directly.
 In both models, IAM policy, network controls, and audit logging remain your responsibility.
 
 ---
+### Remember - Serverless does mean that there is no servers it's just that you don't have to manager the server , your cloud provider will do it for you
+
+
 
 
 
